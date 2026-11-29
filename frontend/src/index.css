@@ -263,3 +263,9 @@ button.secondary {
   height: 100%;
   background: #2563eb;
 }
+
+
+.entries-list .entry-item { align-items: flex-start; }
+.entry-item p { margin: 8px 0; white-space: pre-wrap; }
+.entry-item .muted { display: block; }
+.form-actions { display: flex; gap: 8px; }
