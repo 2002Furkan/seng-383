@@ -2,7 +2,7 @@
 
 **Team name:** TriCore  
 **Version:** ☒ First version (Week 6) ☐ Final (Week 10)  
-**Last updated:** 2026-10-18
+**Last updated:** 2026-11-29
 
 ---
 
@@ -149,9 +149,9 @@ All endpoints except login require a JWT. `:childId` endpoints return 403 for a 
 | GET | `/api/children/:childId/tasks` | List tasks (child: own tasks only) | M4 |
 | POST | `/api/children/:childId/tasks` | Assign a task (parent, specialist) | M4 |
 | PATCH | `/api/children/:childId/tasks/:taskId/done` | Mark a task as done (child) | M4 |
-| GET | `/api/children/:childId/entries` | List entries (not for child) | M5 |
-| POST | `/api/children/:childId/entries` | Add an entry (specialist) | M5 |
-| PUT | `/api/children/:childId/entries/:entryId` | Edit an entry; sets "edited" | M5 |
+| GET | `/api/children/:childId/entries` | List entries (parent read-only, linked specialists) | M5 |
+| POST | `/api/children/:childId/entries` | Add an entry (linked specialist only) | M5 |
+| PUT | `/api/children/:childId/entries/:entryId` | Edit an entry (linked specialist only); sets "edited" | M5 |
 | GET | `/api/children/:childId/documents` | List documents (not for child) | M6 |
 | POST | `/api/children/:childId/documents` | Upload a PDF or image | M6 |
 | GET | `/api/children/:childId/documents/:documentId/download` | Download a document | M6 |
@@ -239,3 +239,4 @@ sequenceDiagram
 | Date | Change | By |
 |---|---|---|
 | 2026-10-18 | First version | TriCore |
+| 2026-11-29 | Implemented M5 ENTRY schema, role-protected API, specialist entry UI, parent read-only view and demo entries (TRI-37, TRI-38) | TriCore |
