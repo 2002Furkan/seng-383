@@ -26,6 +26,11 @@ const DEMO_EVENTS = [
   [4, '11:00', 'Okul veli toplantısı', 'parent@example.com'],
 ];
 // [gün, başlık, açıklama, gelişim alanı, durum, atayan]
+const DEMO_ENTRIES = [
+  [0, 'Psikolog seansında duygu kartlarını doğru eşleştirdi.'],
+  [2, 'Grup etkinliğinde sıra bekleme becerisinde ilerleme gözlendi.'],
+  [4, 'Yeni yönergeleri iki hatırlatmayla tamamladı.'],
+];
 const DEMO_TASKS = [
   [1, '10 dakika kitap oku', 'Sevdiğin bir kitaptan 10 dakika oku.', 'language', 'done', 'parent@example.com'],
   [3, 'Duygu kartlarıyla oyna', 'Kartlardaki 5 duyguyu adlandır.', 'social', 'open', 'specialist@example.com'],
@@ -69,6 +74,12 @@ function seed() {
       }
     }
 
+    const hasEntries = db.prepare('SELECT 1 FROM ENTRY WHERE child_id = ?').get(child.id);
+    if (!hasEntries) {
+      const insertEntry = db.prepare('INSERT INTO ENTRY (child_id, specialist_id, entry_date, text, edited) VALUES (?, ?, ?, ?, 0)');
+      for (const [day, text] of DEMO_ENTRIES) insertEntry.run(child.id, idOf('specialist@example.com'), dayOfThisWeek(day), text);
+    }
+
     const hasTasks = db.prepare('SELECT 1 FROM TASK WHERE child_id = ?').get(child.id);
     if (!hasTasks) {
       const insertTask = db.prepare(
@@ -84,11 +95,11 @@ function seed() {
   return DEMO_USERS.length;
 }
 
-module.exports = { seed, dayOfThisWeek, DEMO_USERS, DEMO_EVENTS, DEMO_TASKS };
+module.exports = { seed, dayOfThisWeek, DEMO_USERS, DEMO_EVENTS, DEMO_TASKS, DEMO_ENTRIES };
 
 if (require.main === module) {
   seed();
   console.log(
-    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik ve ${DEMO_TASKS.length} görev eklendi (zaten varsa atlandı).`
+    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik ve ${DEMO_TASKS.length} görev ve ${DEMO_ENTRIES.length} gözlem notu eklendi (zaten varsa atlandı).`
   );
 }
