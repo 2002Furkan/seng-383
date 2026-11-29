@@ -50,6 +50,18 @@ db.exec(`
     status      TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done')),
     assigned_by INTEGER NOT NULL REFERENCES USER(id)
   );
+
+  -- M5: specialist observation entries
+  CREATE TABLE IF NOT EXISTS ENTRY (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    child_id INTEGER NOT NULL REFERENCES CHILD(id) ON DELETE CASCADE,
+    specialist_id INTEGER NOT NULL REFERENCES USER(id),
+    entry_date TEXT NOT NULL,
+    text TEXT NOT NULL,
+    edited INTEGER NOT NULL DEFAULT 0 CHECK (edited IN (0, 1))
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_entry_child_date ON ENTRY(child_id, entry_date DESC);
 `);
 
 module.exports = db;

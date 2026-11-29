@@ -2,7 +2,7 @@
 
 **Team name:** TriCore  
 **Version:** ☒ First version (Week 6) ☐ Final (Week 10)  
-**Last updated:** 2026-11-15
+**Last updated:** 2026-11-29
 
 ---
 
@@ -79,8 +79,9 @@ The system is a web-based decision support platform that brings parents, special
 | FR-M5-01 | The system shall let a linked specialist add a dated observation entry for the child. | Must |
 | FR-M5-02 | The system shall mark an entry as "edited" after it has been changed. | Must |
 | FR-M5-03 | The API shall deny the child access to all entries with status 403. | Must |
-| FR-M5-04 | The system shall show all entries of the child to the parent and to every linked specialist. | Must |
+| FR-M5-04 | The system shall show all entries of the child to the parent and to every linked specialist; the parent has read-only access. | Must |
 | FR-M5-05 | The system shall keep a full edit history for each entry. | Could |
+| FR-M5-06 | The system shall let a linked specialist edit an entry; the API shall set edited=true after the first edit. | Must |
 
 ### M6 – Documents
 
@@ -173,3 +174,4 @@ flowchart LR
 | 2026-10-18 | First version | TriCore |
 | 2026-11-07 | Review of M1, M2 and M7 (TRI-19): added FR-M1-06, FR-M1-07 and FR-M2-07; clarified FR-M2-01, FR-M2-02, FR-M2-05 and the week definition in FR-M7-01 | Çağrı Anuk |
 | 2026-11-15 | Review of M3, M4 and M6 (TRI-20): added FR-M3-05, FR-M3-06, FR-M3-07, FR-M4-06, FR-M4-07 and FR-M6-06; clarified FR-M3-01, FR-M3-02, FR-M3-03, FR-M4-01, FR-M4-03, FR-M6-01, FR-M6-02 and FR-M6-03; added UC10 for the child | Cem Çiftçi |
+| 2026-11-29 | M5: clarified specialist edit permission and parent read-only access (TRI-37, TRI-38) | TriCore |

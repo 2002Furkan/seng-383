@@ -2,7 +2,7 @@
 
 **Team name:** TriCore  
 **Version:** ☒ First version (Week 6) ☐ Final (Week 10)  
-**Last updated:** 2026-10-18
+**Last updated:** 2026-11-29
 
 ---
 
@@ -41,7 +41,7 @@ flowchart LR
 | M2 – Linking specialists | `linkRoutes`, `linkService`, `requireChildAccess` middleware; `LinkedSpecialistsPage`, `ChildListPage` | FR-M2-01 … FR-M2-06 |
 | M3 – Weekly schedule | `eventRoutes`, `eventService`; `WeeklyView`, `EventForm` | FR-M3-01 … FR-M3-04 |
 | M4 – Tasks | `taskRoutes`, `taskService`; `TaskList`, `TaskForm`, `ChildTasksPage` | FR-M4-01 … FR-M4-05 |
-| M5 – Specialist entries | `entryRoutes`, `entryService`; `EntryForm`, `EntryList` | FR-M5-01 … FR-M5-05 |
+| M5 – Specialist entries | `entryRoutes`, `entryService`; `EntriesPage` (date + observation form and read-only list) | FR-M5-01 … FR-M5-06 |
 | M6 – Documents | `documentRoutes`, `documentService`, upload middleware (multer); `DocumentsPage` | FR-M6-01 … FR-M6-05 |
 | M7 – Weekly statistics | `statsRoutes`, `statsService`; `StatsPanel` | FR-M7-01 … FR-M7-03 |
 | M8 – Role-based AI summary | `summaryRoutes`, `summaryService`, `aiClient` (real + mock), prompt templates for parent and specialist; `AiSummaryCard` | FR-M8-01 … FR-M8-08 |
@@ -149,9 +149,9 @@ All endpoints except login require a JWT. `:childId` endpoints return 403 for a 
 | GET | `/api/children/:childId/tasks` | List tasks (child: own tasks only) | M4 |
 | POST | `/api/children/:childId/tasks` | Assign a task (parent, specialist) | M4 |
 | PATCH | `/api/children/:childId/tasks/:taskId/done` | Mark a task as done (child) | M4 |
-| GET | `/api/children/:childId/entries` | List entries (not for child) | M5 |
-| POST | `/api/children/:childId/entries` | Add an entry (specialist) | M5 |
-| PUT | `/api/children/:childId/entries/:entryId` | Edit an entry; sets "edited" | M5 |
+| GET | `/api/children/:childId/entries` | List entries (parent read-only, linked specialists) | M5 |
+| POST | `/api/children/:childId/entries` | Add an entry (linked specialist only) | M5 |
+| PUT | `/api/children/:childId/entries/:entryId` | Edit an entry (linked specialist only); sets "edited" | M5 |
 | GET | `/api/children/:childId/documents` | List documents (not for child) | M6 |
 | POST | `/api/children/:childId/documents` | Upload a PDF or image | M6 |
 | GET | `/api/children/:childId/documents/:documentId/download` | Download a document | M6 |
@@ -204,6 +204,8 @@ sequenceDiagram
 
 ### Flow 3: Role-based AI summary
 
+The seed script adds three synthetic entries dated on the current Monday, Wednesday and Friday when the child has no entries in the current week. These records provide the entry inputs used by the Flow 3 summary scenario.
+
 ```mermaid
 sequenceDiagram
     actor Parent
@@ -239,3 +241,4 @@ sequenceDiagram
 | Date | Change | By |
 |---|---|---|
 | 2026-10-18 | First version | TriCore |
+| 2026-11-29 | Implemented M5 ENTRY schema, role-protected API, specialist entry UI, parent read-only view and demo entries (TRI-37, TRI-38) | TriCore |

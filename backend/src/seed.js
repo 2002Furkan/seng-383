@@ -26,6 +26,11 @@ const DEMO_EVENTS = [
   [4, '11:00', 'Okul veli toplantısı', 'parent@example.com'],
 ];
 // [gün, başlık, açıklama, gelişim alanı, durum, atayan]
+const DEMO_ENTRIES = [
+  [0, 'Psikolog seansında duygu kartlarını doğru eşleştirdi.'],
+  [2, 'Grup etkinliğinde sıra bekleme becerisinde ilerleme gözlendi.'],
+  [4, 'Yeni yönergeleri iki hatırlatmayla tamamladı.'],
+];
 const DEMO_TASKS = [
   [1, '10 dakika kitap oku', 'Sevdiğin bir kitaptan 10 dakika oku.', 'language', 'done', 'parent@example.com'],
   [3, 'Duygu kartlarıyla oyna', 'Kartlardaki 5 duyguyu adlandır.', 'social', 'open', 'specialist@example.com'],
@@ -69,6 +74,22 @@ function seed() {
       }
     }
 
+    // Insert each demo entry only when that exact synthetic record is missing.
+    // Existing notes are preserved, and rerunning seed never duplicates demo rows.
+    const specialistId = idOf('specialist@example.com');
+    const entryExists = db.prepare(
+      'SELECT 1 FROM ENTRY WHERE child_id = ? AND specialist_id = ? AND entry_date = ? AND text = ?'
+    );
+    const insertEntry = db.prepare(
+      'INSERT INTO ENTRY (child_id, specialist_id, entry_date, text, edited) VALUES (?, ?, ?, ?, 0)'
+    );
+    for (const [day, text] of DEMO_ENTRIES) {
+      const entryDate = dayOfThisWeek(day);
+      if (!entryExists.get(child.id, specialistId, entryDate, text)) {
+        insertEntry.run(child.id, specialistId, entryDate, text);
+      }
+    }
+
     const hasTasks = db.prepare('SELECT 1 FROM TASK WHERE child_id = ?').get(child.id);
     if (!hasTasks) {
       const insertTask = db.prepare(
@@ -84,11 +105,11 @@ function seed() {
   return DEMO_USERS.length;
 }
 
-module.exports = { seed, dayOfThisWeek, DEMO_USERS, DEMO_EVENTS, DEMO_TASKS };
+module.exports = { seed, dayOfThisWeek, DEMO_USERS, DEMO_EVENTS, DEMO_TASKS, DEMO_ENTRIES };
 
 if (require.main === module) {
   seed();
   console.log(
-    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik ve ${DEMO_TASKS.length} görev eklendi (zaten varsa atlandı).`
+    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik, ${DEMO_TASKS.length} görev ve ${DEMO_ENTRIES.length} gözlem notu eklendi (mevcut kayıtlar korunur).`
   );
 }
