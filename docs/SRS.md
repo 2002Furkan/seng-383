@@ -2,7 +2,7 @@
 
 **Team name:** TriCore  
 **Version:** ☒ First version (Week 6) ☐ Final (Week 10)  
-**Last updated:** 2026-11-15
+**Last updated:** 2026-11-29
 
 ---
 
@@ -79,8 +79,9 @@ The system is a web-based decision support platform that brings parents, special
 | FR-M5-01 | The system shall let a linked specialist add a dated observation entry for the child. | Must |
 | FR-M5-02 | The system shall mark an entry as "edited" after it has been changed. | Must |
 | FR-M5-03 | The API shall deny the child access to all entries with status 403. | Must |
-| FR-M5-04 | The system shall show all entries of the child to the parent and to every linked specialist. | Must |
+| FR-M5-04 | The system shall show all entries of the child to the parent and to every linked specialist; the parent has read-only access. | Must |
 | FR-M5-05 | The system shall keep a full edit history for each entry. | Could |
+| FR-M5-06 | The system shall let a linked specialist edit an entry; the API shall set edited=true after the first edit. | Must |
 
 ### M6 – Documents
 
