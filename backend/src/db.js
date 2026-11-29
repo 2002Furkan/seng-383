@@ -60,6 +60,8 @@ db.exec(`
     text TEXT NOT NULL,
     edited INTEGER NOT NULL DEFAULT 0 CHECK (edited IN (0, 1))
   );
+
+  CREATE INDEX IF NOT EXISTS idx_entry_child_date ON ENTRY(child_id, entry_date DESC);
 `);
 
 module.exports = db;
