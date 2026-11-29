@@ -123,3 +123,18 @@ export async function createEvent(childId, event) {
 export async function getStats(childId, week) {
   return authFetch(`/api/children/${childId}/stats?week=${week}`)
 }
+
+
+// M5 – Specialist observation entries
+export async function getEntries(childId) {
+  const data = await authFetch(`/api/children/${childId}/entries`)
+  return data.entries
+}
+export async function createEntry(childId, entry) {
+  const data = await authFetch(`/api/children/${childId}/entries`, { method: 'POST', body: entry })
+  return data.entry
+}
+export async function updateEntry(childId, entryId, entry) {
+  const data = await authFetch(`/api/children/${childId}/entries/${entryId}`, { method: 'PUT', body: entry })
+  return data.entry
+}
