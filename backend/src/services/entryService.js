@@ -1,6 +1,6 @@
 const db=require('../db');
 class EntryError extends Error{constructor(status,message){super(message);this.status=status;}}
-function validDate(v){if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return false;const [y,m,d]=v.split('-').map(Number);const x=new Date(Date.UTC(y,m-1,d));return x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===d;}
+function validDate(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const [y,m,d]=v.split('-').map(Number);const x=new Date(Date.UTC(y,m-1,d));return x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===d;}
 function shape(r){return{id:r.id,childId:r.child_id,specialistId:r.specialist_id,specialistName:r.specialist_name,entryDate:r.entry_date,text:r.text,edited:Boolean(r.edited)};}
 function listEntries(childId){return db.prepare('SELECT e.*,u.name AS specialist_name FROM ENTRY e JOIN USER u ON u.id=e.specialist_id WHERE e.child_id=? ORDER BY e.entry_date DESC,e.id DESC').all(childId).map(shape);}
 function validate(input){const {entryDate,text}=input||{};if(!validDate(entryDate))throw new EntryError(400,'Geçerli bir tarih YYYY-AA-GG biçiminde olmalıdır');if(typeof text!=='string'||!text.trim())throw new EntryError(400,'Gözlem notu zorunludur');if(text.trim().length>5000)throw new EntryError(400,'Gözlem notu en fazla 5000 karakter olabilir');return{entryDate,text:text.trim()};}
