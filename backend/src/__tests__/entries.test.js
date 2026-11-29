@@ -4,7 +4,7 @@ process.env.JWT_SECRET = 'entries-test-secret';
 const request = require('supertest');
 const app = require('../app');
 const db = require('../db');
-const { seed } = require('../seed');
+const { seed, dayOfThisWeek } = require('../seed');
 
 describe('Entries API (TRI-37)', () => {
   let parentToken;
@@ -28,7 +28,7 @@ describe('Entries API (TRI-37)', () => {
     return request(app)
       .post(`/api/children/${childId}/entries`)
       .set(auth(linkedSpecialistToken))
-      .send({ entryDate: '2026-11-25', text });
+      .send({ entryDate: dayOfThisWeek(2), text });
   }
 
   beforeAll(async () => {
@@ -44,6 +44,16 @@ describe('Entries API (TRI-37)', () => {
 
   beforeEach(() => db.prepare('DELETE FROM ENTRY').run());
 
+  test('seed inserts three current-week demo entries without duplicating them', () => {
+    seed();
+    const count = () => db.prepare(
+      'SELECT COUNT(*) AS count FROM ENTRY WHERE child_id = ? AND entry_date BETWEEN ? AND ?'
+    ).get(childId, dayOfThisWeek(0), dayOfThisWeek(6)).count;
+
+    expect(count()).toBe(3);
+    seed();
+    expect(count()).toBe(3);
+  });
   test('linked specialist can create and list entries', async () => {
     const created = await createAsSpecialist('Yönergeleri takip etti.');
     expect(created.status).toBe(201);
@@ -73,13 +83,13 @@ describe('Entries API (TRI-37)', () => {
     const create = await request(app)
       .post(`/api/children/${childId}/entries`)
       .set(auth(parentToken))
-      .send({ entryDate: '2026-11-25', text: 'Veli notu' });
+      .send({ entryDate: dayOfThisWeek(2), text: 'Veli notu' });
     expect(create.status).toBe(403);
 
     const edit = await request(app)
       .put(`/api/children/${childId}/entries/${entryId}`)
       .set(auth(parentToken))
-      .send({ entryDate: '2026-11-26', text: 'Veli düzenlemesi' });
+      .send({ entryDate: dayOfThisWeek(3), text: 'Veli düzenlemesi' });
     expect(edit.status).toBe(403);
   });
 
@@ -88,12 +98,12 @@ describe('Entries API (TRI-37)', () => {
     const updated = await request(app)
       .put(`/api/children/${childId}/entries/${created.body.entry.id}`)
       .set(auth(linkedSpecialistToken))
-      .send({ entryDate: '2026-11-26', text: 'Güncellenmiş gözlem' });
+      .send({ entryDate: dayOfThisWeek(3), text: 'Güncellenmiş gözlem' });
 
     expect(updated.status).toBe(200);
     expect(updated.body.entry).toMatchObject({
       text: 'Güncellenmiş gözlem',
-      entryDate: '2026-11-26',
+      entryDate: dayOfThisWeek(3),
       edited: true,
     });
   });
@@ -108,11 +118,11 @@ describe('Entries API (TRI-37)', () => {
     const post = await request(app)
       .post(`/api/children/${childId}/entries`)
       .set(auth(childToken))
-      .send({ entryDate: '2026-11-25', text: 'Çocuk notu' });
+      .send({ entryDate: dayOfThisWeek(2), text: 'Çocuk notu' });
     const put = await request(app)
       .put(`/api/children/${childId}/entries/${entryId}`)
       .set(auth(childToken))
-      .send({ entryDate: '2026-11-26', text: 'Çocuk düzenlemesi' });
+      .send({ entryDate: dayOfThisWeek(3), text: 'Çocuk düzenlemesi' });
 
     expect(get.status).toBe(403);
     expect(post.status).toBe(403);
@@ -129,11 +139,11 @@ describe('Entries API (TRI-37)', () => {
     const post = await request(app)
       .post(`/api/children/${childId}/entries`)
       .set(auth(unlinkedSpecialistToken))
-      .send({ entryDate: '2026-11-25', text: 'Yetkisiz not' });
+      .send({ entryDate: dayOfThisWeek(2), text: 'Yetkisiz not' });
     const put = await request(app)
       .put(`/api/children/${childId}/entries/${entryId}`)
       .set(auth(unlinkedSpecialistToken))
-      .send({ entryDate: '2026-11-26', text: 'Yetkisiz düzenleme' });
+      .send({ entryDate: dayOfThisWeek(3), text: 'Yetkisiz düzenleme' });
 
     expect(get.status).toBe(403);
     expect(post.status).toBe(403);
@@ -153,11 +163,11 @@ describe('Entries API (TRI-37)', () => {
     const blankText = await request(app)
       .post(`/api/children/${childId}/entries`)
       .set(auth(linkedSpecialistToken))
-      .send({ entryDate: '2026-11-25', text: '   ' });
+      .send({ entryDate: dayOfThisWeek(2), text: '   ' });
     const longText = await request(app)
       .post(`/api/children/${childId}/entries`)
       .set(auth(linkedSpecialistToken))
-      .send({ entryDate: '2026-11-25', text: 'x'.repeat(5001) });
+      .send({ entryDate: dayOfThisWeek(2), text: 'x'.repeat(5001) });
 
     expect(invalidDate.status).toBe(400);
     expect(blankText.status).toBe(400);
@@ -168,7 +178,7 @@ describe('Entries API (TRI-37)', () => {
     const response = await request(app)
       .put(`/api/children/${childId}/entries/999999`)
       .set(auth(linkedSpecialistToken))
-      .send({ entryDate: '2026-11-26', text: 'Not' });
+      .send({ entryDate: dayOfThisWeek(3), text: 'Not' });
     expect(response.status).toBe(404);
   });
 });
