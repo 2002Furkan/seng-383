@@ -110,6 +110,6 @@ module.exports = { seed, dayOfThisWeek, DEMO_USERS, DEMO_EVENTS, DEMO_TASKS, DEM
 if (require.main === module) {
   seed();
   console.log(
-    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik ${DEMO_TASKS.length} görev ve ${DEMO_ENTRIES.length} gözlem notu eklendi (zaten varsa atlandı).`
+    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik, ${DEMO_TASKS.length} görev ve ${DEMO_ENTRIES.length} gözlem notu eklendi (mevcut kayıtlar korunur).`
   );
 }
