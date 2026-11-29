@@ -74,8 +74,12 @@ function seed() {
       }
     }
 
-    const hasEntries = db.prepare('SELECT 1 FROM ENTRY WHERE child_id = ?').get(child.id);
-    if (!hasEntries) {
+    const currentWeekStart = dayOfThisWeek(0);
+    const currentWeekEnd = dayOfThisWeek(6);
+    const hasCurrentWeekEntries = db.prepare(
+      'SELECT 1 FROM ENTRY WHERE child_id = ? AND entry_date BETWEEN ? AND ? LIMIT 1'
+    ).get(child.id, currentWeekStart, currentWeekEnd);
+    if (!hasCurrentWeekEntries) {
       const insertEntry = db.prepare('INSERT INTO ENTRY (child_id, specialist_id, entry_date, text, edited) VALUES (?, ?, ?, ?, 0)');
       for (const [day, text] of DEMO_ENTRIES) insertEntry.run(child.id, idOf('specialist@example.com'), dayOfThisWeek(day), text);
     }
@@ -100,6 +104,6 @@ module.exports = { seed, dayOfThisWeek, DEMO_USERS, DEMO_EVENTS, DEMO_TASKS, DEM
 if (require.main === module) {
   seed();
   console.log(
-    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik ve ${DEMO_TASKS.length} görev ve ${DEMO_ENTRIES.length} gözlem notu eklendi (zaten varsa atlandı).`
+    `${DEMO_USERS.length} demo kullanıcı, 1 demo çocuk, ${DEMO_EVENTS.length} etkinlik ${DEMO_TASKS.length} görev ve ${DEMO_ENTRIES.length} gözlem notu eklendi (zaten varsa atlandı).`
   );
 }
