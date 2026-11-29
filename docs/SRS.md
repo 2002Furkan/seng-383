@@ -174,3 +174,4 @@ flowchart LR
 | 2026-10-18 | First version | TriCore |
 | 2026-11-07 | Review of M1, M2 and M7 (TRI-19): added FR-M1-06, FR-M1-07 and FR-M2-07; clarified FR-M2-01, FR-M2-02, FR-M2-05 and the week definition in FR-M7-01 | Çağrı Anuk |
 | 2026-11-15 | Review of M3, M4 and M6 (TRI-20): added FR-M3-05, FR-M3-06, FR-M3-07, FR-M4-06, FR-M4-07 and FR-M6-06; clarified FR-M3-01, FR-M3-02, FR-M3-03, FR-M4-01, FR-M4-03, FR-M6-01, FR-M6-02 and FR-M6-03; added UC10 for the child | Cem Çiftçi |
+| 2026-11-29 | M5: clarified specialist edit permission and parent read-only access (TRI-37, TRI-38) | TriCore |
