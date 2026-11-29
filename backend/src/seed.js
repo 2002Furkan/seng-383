@@ -74,14 +74,20 @@ function seed() {
       }
     }
 
-    const currentWeekStart = dayOfThisWeek(0);
-    const currentWeekEnd = dayOfThisWeek(6);
-    const hasCurrentWeekEntries = db.prepare(
-      'SELECT 1 FROM ENTRY WHERE child_id = ? AND entry_date BETWEEN ? AND ? LIMIT 1'
-    ).get(child.id, currentWeekStart, currentWeekEnd);
-    if (!hasCurrentWeekEntries) {
-      const insertEntry = db.prepare('INSERT INTO ENTRY (child_id, specialist_id, entry_date, text, edited) VALUES (?, ?, ?, ?, 0)');
-      for (const [day, text] of DEMO_ENTRIES) insertEntry.run(child.id, idOf('specialist@example.com'), dayOfThisWeek(day), text);
+    // Insert each demo entry only when that exact synthetic record is missing.
+    // Existing notes are preserved, and rerunning seed never duplicates demo rows.
+    const specialistId = idOf('specialist@example.com');
+    const entryExists = db.prepare(
+      'SELECT 1 FROM ENTRY WHERE child_id = ? AND specialist_id = ? AND entry_date = ? AND text = ?'
+    );
+    const insertEntry = db.prepare(
+      'INSERT INTO ENTRY (child_id, specialist_id, entry_date, text, edited) VALUES (?, ?, ?, ?, 0)'
+    );
+    for (const [day, text] of DEMO_ENTRIES) {
+      const entryDate = dayOfThisWeek(day);
+      if (!entryExists.get(child.id, specialistId, entryDate, text)) {
+        insertEntry.run(child.id, specialistId, entryDate, text);
+      }
     }
 
     const hasTasks = db.prepare('SELECT 1 FROM TASK WHERE child_id = ?').get(child.id);
