@@ -121,5 +121,33 @@ Status on 2026-11-15, the day before the mid-term evaluation (Monday 16 November
 
 ## PMP-6. Retrospective
 
-- What worked well in using Jira:
-- What we would do differently:
+Retrospective held on 2026-12-18. The team collected feedback from all three developers. The points below summarize what worked well and what we would improve in a future project.
+
+### Furkan Akyol
+
+**1. What worked well**
+- Defining the API contract in advance, distributing tasks based on it, and progressing step by step helped the team work in a coordinated way.
+
+**2. What we would do differently**
+- Avoid leaving tasks until the last day. Work should be completed and reviewed continuously throughout each sprint.
+
+### Çağrı Anuk
+
+**1. What worked well**
+- Giving every task its own Jira story, Git branch, and pull request using the `TRI-xx` naming convention made ownership and progress transparent in both Jira and GitHub.
+- Running backend, frontend, and end-to-end tests in CI for every pull request helped catch conflicts and defects before merging. The main branch remained stable.
+- Agreeing on API contracts in advance, including response shapes for the Tasks and Summary APIs, allowed frontend and backend work to proceed in parallel.
+
+**2. What we would do differently**
+- Avoid leaving work until the last day. M3/M4 work accumulated in the final two days before the mid-term evaluation, and Sprint 4 work accumulated in the final week. We should open smaller pull requests more frequently and review them promptly.
+- Close and start sprints in Jira on time. Sprint 1 and Sprint 2 were closed late, so the board temporarily displayed the wrong active sprint.
+
+### Cem Çiftçi
+
+**1. What worked well**
+- Having each epic owner review the SRS requirements for their module before coding began was valuable. Details such as the week starting on Monday, the development areas used for tasks, and the 5 MB document size limit were clarified early, avoiding later code changes.
+- Setting up a walking skeleton first and having everyone build on the same foundation worked well. It also enabled all team members to contribute to both backend and frontend development.
+
+**2. What we would do differently**
+- Everyone should set up and run the project locally during the first week by following the README. The Windows `better-sqlite3` issue was discovered only when implementation work began.
+- Mark dependencies between Jira tasks using the **Blocked by** relationship and prioritize prerequisite work. M3 could not start until specialist linking and the database tables were ready, which pushed it to the day before the mid-term evaluation.
